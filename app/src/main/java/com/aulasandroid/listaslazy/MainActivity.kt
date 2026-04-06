@@ -13,6 +13,10 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Search
@@ -93,13 +97,27 @@ fun GamesScreen(modifier: Modifier = Modifier) {
             }
         )
 
+//        LazyRow() {
+//            items(games) {
+//                CardStudio(it)
+//            }
+//        }
+//
+//
+//        LazyColumn() {
+//            items (games) { game ->
+//                GameCard(game = game)
+//            }
+//        }
 
-
-        LazyColumn() {
-            items (games) { game ->
-                GameCard(game = game)
+        LazyVerticalGrid(
+            columns = GridCells.Adaptive(100.dp)
+        ) {
+            items(games) {
+                GameCard(it)
             }
         }
+
     }
 }
 
